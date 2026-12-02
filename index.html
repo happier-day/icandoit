@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>I can do it!</title>
+<meta name="theme-color" content="#1E90FF">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="I can do it!">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Jua&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EEF6FF; --card:#FFFFFF; --ink:#1D2A44; --soft:#5A6886; --line:#CFE0F5;
+  --blue:#1E90FF; --bluesoft:#DCEEFF; --sun:#FFD23F; --leaf:#2E9E57; --leafsoft:#DDF3E4; --rec:#E5484D;
+  --k1:#FF8A3D; --k2:#2E9E57; --k3:#8B5CF6;
+  color-scheme:light; box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0F1A2C; --card:#18263D; --ink:#EEF3FB; --soft:#A7B5CE; --line:#2B3D5C;
+    --blue:#4DA8FF; --bluesoft:#1B3354; --sun:#FFD95C; --leaf:#5CCB85; --leafsoft:#1E3A2B; --rec:#FF6B70;
+    --k1:#FF9F5C; --k2:#5CCB85; --k3:#A78BFA; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0F1A2C; --card:#18263D; --ink:#EEF3FB; --soft:#A7B5CE; --line:#2B3D5C;
+  --blue:#4DA8FF; --bluesoft:#1B3354; --sun:#FFD95C; --leaf:#5CCB85; --leafsoft:#1E3A2B; --rec:#FF6B70;
+  --k1:#FF9F5C; --k2:#5CCB85; --k3:#A78BFA; color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Jua","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;font-size:17px;line-height:1.5}
+.wrap{max-width:680px;margin:0 auto;padding:16px 16px 48px}
+button,input{font:inherit;color:inherit}
+a{color:inherit}
+.en{font-family:"Baloo 2","Jua",system-ui,sans-serif}
+.top{display:flex;align-items:center;gap:8px;min-height:48px}
+.back{border:2px solid var(--line);background:var(--card);border-radius:12px;padding:6px 12px;cursor:pointer;min-height:44px}
+.crumb{color:var(--soft);font-size:15px}
+.note{background:var(--card);border:2px dashed var(--line);border-radius:14px;padding:10px 12px;color:var(--soft);font-size:15px;margin:12px 0}
+.err{color:var(--rec)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+
+/* home */
+.home h1{font-family:"Baloo 2","Jua",system-ui,sans-serif;font-weight:800;color:var(--blue);text-align:center;
+  font-size:clamp(56px,16vw,104px);line-height:1;margin:40px 0 8px;letter-spacing:-1px}
+.home .tag{text-align:center;color:var(--soft);margin:0 0 32px}
+.kids{display:flex;justify-content:center;gap:clamp(12px,4vw,28px);flex-wrap:wrap}
+.kid{width:clamp(92px,26vw,150px);aspect-ratio:1;border-radius:50%;border:0;cursor:pointer;color:#fff;
+  font-family:"Jua",system-ui,sans-serif;font-size:clamp(44px,12vw,72px);box-shadow:0 6px 0 rgba(0,0,0,.18);transition:transform .1s}
+.kid:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.kid.gong{background:var(--k1)} .kid.si{background:var(--k2)} .kid.ha{background:var(--k3)}
+.parentlink{display:block;margin:56px auto 0;background:none;border:0;color:var(--soft);text-decoration:underline;cursor:pointer;font-size:15px;min-height:44px}
+
+/* kid page */
+.hello{font-size:clamp(30px,8vw,44px);margin:8px 0 16px;text-align:center}
+.hello .badge{display:inline-grid;place-items:center;width:1.5em;height:1.5em;border-radius:50%;color:#fff;margin-right:8px}
+.series{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.sbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:var(--card);border:3px solid var(--line);border-radius:22px;
+  padding:12px;cursor:pointer;text-align:center;width:100%;aspect-ratio:1}
+.sbtn .pic{font-size:clamp(48px,14vw,72px);line-height:1}
+.sbtn .name{display:block;font-family:"Baloo 2",system-ui,sans-serif;font-weight:800;font-size:clamp(20px,5.5vw,28px);line-height:1.1}
+.sbtn .cnt{color:var(--soft);font-size:14px;display:block;margin-top:4px}
+
+/* book list */
+.shead{display:flex;align-items:center;gap:12px;margin:6px 0 14px}
+.shead .pic{font-size:44px}
+.shead h2{font-family:"Baloo 2",system-ui,sans-serif;font-weight:800;font-size:clamp(28px,7vw,38px);margin:0;line-height:1.1}
+.books{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.bk{display:flex;align-items:center;gap:12px;width:100%;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 14px;cursor:pointer;text-align:left;min-height:64px}
+.bk .no{flex:none;width:38px;height:38px;border-radius:50%;background:var(--bluesoft);display:grid;place-items:center;font-family:"Baloo 2",system-ui,sans-serif;font-weight:800}
+.bk .bt{font-family:"Baloo 2",system-ui,sans-serif;font-weight:700;font-size:20px;line-height:1.15;flex:1}
+.bk .pr{flex:none;font-size:14px;color:var(--soft)}
+.bk.full .no{background:var(--leaf);color:#fff}
+
+/* book page */
+.bhead{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap;margin:8px 0 18px}
+.bhead h2{font-family:"Baloo 2",system-ui,sans-serif;font-weight:800;font-size:clamp(26px,7vw,40px);line-height:1.08;margin:0;flex:1 1 260px}
+.watch{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--sun);color:#1D2A44;border-radius:24px;padding:20px 32px;text-decoration:none;font-size:36px;min-height:96px;border:0}
+.watch.off{background:var(--line);color:var(--soft);cursor:not-allowed}
+.sess{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.sn{border:3px solid var(--line);background:var(--card);border-radius:16px;padding:6px 2px;cursor:pointer;min-height:72px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.sn .n{font-family:"Baloo 2",system-ui,sans-serif;font-weight:800;font-size:26px;line-height:1}
+.sn .d{font-size:12px;color:var(--soft);min-height:1.2em}
+.sn.dated{background:var(--leafsoft);border-color:var(--leaf)}
+.sn.sel{border-color:var(--blue);box-shadow:0 0 0 3px var(--bluesoft)}
+.sn .mic{font-size:12px;min-height:1em}
+.panel{margin-top:14px;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:14px}
+.panel .ph{font-size:20px;margin:0 0 10px}
+.daterow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.daterow input{border:2px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--card);min-height:44px}
+.recbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:14px;border:0;border-radius:18px;background:var(--rec);color:#fff;font-size:22px;min-height:64px;cursor:pointer}
+.upbtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:10px;border:3px solid var(--rec);border-radius:18px;background:var(--card);color:var(--rec);font-size:19px;min-height:56px;cursor:pointer}
+.vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}
+.recbtn.on{animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.75}}
+@media (prefers-reduced-motion: reduce){.recbtn.on{animation:none}}
+.status{color:var(--soft);font-size:15px;margin:8px 0 0}
+audio{width:100%;margin-top:10px;height:40px}
+
+/* parent */
+.ptitle{font-size:28px;margin:6px 0 4px}
+.tabs{display:flex;gap:8px;margin:12px 0;flex-wrap:wrap}
+.tab{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:6px 16px;cursor:pointer;min-height:44px}
+.tab.on{background:var(--blue);border-color:var(--blue);color:#fff}
+details{background:var(--card);border:2px solid var(--line);border-radius:14px;margin:8px 0}
+summary{cursor:pointer;padding:10px 12px;list-style-position:inside}
+summary .en{font-weight:700}
+summary .pr{color:var(--soft);font-size:14px;margin-left:6px}
+.dbody{padding:0 12px 12px}
+.srow{border-top:1px dashed var(--line);padding:8px 0}
+.srow .h{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:15px}
+.mini{border:2px solid var(--line);background:var(--card);border-radius:10px;padding:2px 10px;cursor:pointer;font-size:14px;min-height:36px}
+.edrow{display:grid;grid-template-columns:1fr;gap:6px;border-top:1px dashed var(--line);padding:10px 0}
+.edrow input{border:2px solid var(--line);border-radius:10px;padding:6px 8px;background:var(--card);width:100%;min-height:40px}
+.edrow .acts{display:flex;gap:8px}
+.save{background:var(--blue);color:#fff;border:0;border-radius:12px;padding:8px 16px;cursor:pointer;min-height:44px}
+h3.sec{font-size:22px;margin:28px 0 6px}
+.ghead{font-family:"Baloo 2","Jua",system-ui,sans-serif;font-weight:800;font-size:22px;margin:22px 0 8px;scroll-margin-top:calc(env(safe-area-inset-top,0px) + 12px)}
+.gchips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}
+.gchip{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:4px 14px;min-height:40px;cursor:pointer;font-family:"Baloo 2","Jua",system-ui,sans-serif;font-weight:700}
+.quizbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:14px;border:3px solid var(--blue);border-radius:18px;background:var(--bluesoft);color:var(--ink);font-size:22px;min-height:64px;cursor:pointer}
+.quizbtn small{font-size:14px;color:var(--soft)}
+.qtitle{font-family:"Baloo 2","Jua",system-ui,sans-serif;font-weight:800;font-size:clamp(22px,6vw,30px);line-height:1.1;margin:6px 0 4px}
+.qcount{color:var(--soft);font-size:15px}
+.qbox{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px;margin:10px 0 14px}
+.qq{font-family:"Baloo 2","Jua",system-ui,sans-serif;font-weight:700;font-size:clamp(22px,6vw,28px);line-height:1.2;margin:0}
+.qko{color:var(--soft);font-size:15px;margin:6px 0 0}
+.say{border:0;background:var(--bluesoft);color:var(--ink);border-radius:12px;min-height:44px;padding:4px 14px;cursor:pointer;margin-top:10px}
+.opts{display:grid;gap:10px}
+.opt{border:3px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;min-height:60px;font-family:"Baloo 2","Jua",system-ui,sans-serif;font-weight:600;font-size:21px;cursor:pointer;padding:8px 14px;text-align:left}
+.opt.right{border-color:var(--leaf);background:var(--leafsoft)}
+.opt.wrong{border-color:var(--rec);background:rgba(229,72,77,.14)}
+.fb{font-size:21px;margin:14px 0 0}
+.next{display:flex;align-items:center;justify-content:center;width:100%;margin-top:14px;border:0;border-radius:18px;background:var(--blue);color:#fff;font-size:22px;min-height:60px;cursor:pointer}
+.next.alt{background:var(--card);color:var(--ink);border:3px solid var(--line)}
+.stars{font-size:52px;text-align:center;margin:10px 0 0;letter-spacing:4px}
+.score{text-align:center;font-size:28px;margin:6px 0 0}
+.qta{width:100%;border:2px solid var(--line);border-radius:10px;padding:8px;background:var(--card);color:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;line-height:1.5;margin-top:6px}
+.qpic{font-size:64px;line-height:1.15;text-align:center;margin:0 0 8px}
+.qtype{color:var(--blue);font-size:15px;margin:0 0 6px}
+.build{min-height:68px;border:3px dashed var(--line);border-radius:16px;padding:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin-bottom:14px;background:var(--card)}
+.build.right{border-style:solid;border-color:var(--leaf);background:var(--leafsoft)}
+.build.wrong{border-style:solid;border-color:var(--rec)}
+.ph{color:var(--soft);font-size:15px}
+.pool{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:6px}
+.tile{min-width:52px;min-height:52px;border:3px solid var(--blue);background:var(--card);color:var(--ink);border-radius:14px;font-family:"Baloo 2","Jua",system-ui,sans-serif;font-weight:700;font-size:24px;padding:2px 12px;cursor:pointer}
+.tile.on{background:var(--bluesoft)}
+.row2{display:flex;gap:10px}
+.row2 .next{flex:1}
+.next:disabled{opacity:.45;cursor:not-allowed}
+.kidpic{display:grid;place-items:center;width:clamp(56px,16vw,80px);aspect-ratio:1;border-radius:50%;color:#fff;font-size:clamp(30px,9vw,44px)}
+.kidpic.gong{background:var(--k1)} .kidpic.si{background:var(--k2)} .kidpic.ha{background:var(--k3)}
+.panel a.next{color:#fff}
+.panel .next.alt{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>window.FALLBACK = {"library": {"series": [{"books": [{"id": "fg01", "t": "Hi! Fly Guy", "url": "https://www.youtube.com/watch?v=0Zar8z1jN1k"}, {"id": "fg02", "t": "Super Fly Guy", "url": "https://www.youtube.com/watch?v=shfF1wZOGo4"}, {"id": "fg03", "t": "Shoo, Fly Guy!", "url": "https://www.youtube.com/watch?v=xQddia6jRwQ"}, {"id": "fg04", "t": "There Was an Old Lady Who Swallowed Fly Guy", "url": "https://www.youtube.com/watch?v=K_DiTJ59Ppw"}, {"id": "fg05", "t": "Fly High, Fly Guy!", "url": "https://www.youtube.com/watch?v=1wfDht0KAaU"}, {"id": "fg06", "t": "Hooray for Fly Guy!", "url": "https://www.youtube.com/watch?v=5EvKjeBFg9w"}, {"id": "fg07", "t": "I Spy Fly Guy!", "url": "https://www.youtube.com/watch?v=iNu3BbiFhmQ"}, {"id": "fg08", "t": "Fly Guy Meets Fly Girl!", "url": "https://www.youtube.com/results?search_query=Fly+Guy+Meets+Fly+Girl+Tedd+Arnold+read+aloud"}, {"id": "fg09", "t": "Buzz Boy and Fly Guy", "url": "https://www.youtube.com/results?search_query=Buzz+Boy+and+Fly+Guy+Tedd+Arnold+read+aloud"}, {"id": "fg10", "t": "Fly Guy vs. the Flyswatter!", "url": "https://www.youtube.com/results?search_query=Fly+Guy+vs+the+Flyswatter+Tedd+Arnold+read+aloud"}, {"id": "fg11", "t": "Ride, Fly Guy, Ride!", "url": "https://www.youtube.com/results?search_query=Ride+Fly+Guy+Ride+Tedd+Arnold+read+aloud"}, {"id": "fg12", "t": "There’s a Fly Guy in My Soup", "url": "https://www.youtube.com/results?search_query=There%27s+a+Fly+Guy+in+My+Soup+Tedd+Arnold+read+aloud"}, {"id": "fg13", "t": "Fly Guy and the Frankenfly", "url": "https://www.youtube.com/results?search_query=Fly+Guy+and+the+Frankenfly+Tedd+Arnold+read+aloud"}, {"id": "fg14", "t": "Fly Guy’s Amazing Tricks", "url": "https://www.youtube.com/watch?v=ICi5w29ld_g"}, {"id": "fg15", "t": "Prince Fly Guy", "url": "https://www.youtube.com/results?search_query=Prince+Fly+Guy+Tedd+Arnold+read+aloud"}, {"id": "fg16", "t": "Fly Guy’s Ninja Christmas", "url": "https://www.youtube.com/watch?v=KI_hVanaP_Q"}, {"id": "fg17", "t": "Fly Guy’s Big Family", "url": "https://www.youtube.com/results?search_query=Fly+Guy%27s+Big+Family+Tedd+Arnold+read+aloud"}, {"id": "fg18", "t": "Fly Guy and the Alienzz", "url": "https://www.youtube.com/results?search_query=Fly+Guy+and+the+Alienzz+Tedd+Arnold+read+aloud"}, {"id": "fg19", "t": "Attack of the 50-Foot Fly Guy!", "url": "https://www.youtube.com/results?search_query=Attack+of+the+50+Foot+Fly+Guy+Tedd+Arnold+read+aloud"}, {"id": "ffg1", "t": "Fly Guy & Fly Girl: Friendly Frenzy", "url": "https://www.youtube.com/results?search_query=Fly+Guy+and+Fly+Girl+Friendly+Frenzy+read+aloud"}, {"id": "ffg2", "t": "Fly Guy & Fly Girl: Night Fright", "url": "https://www.youtube.com/results?search_query=Fly+Guy+and+Fly+Girl+Night+Fright+read+aloud"}], "icon": "🪰", "id": "flyguy", "title": "Fly Guy"}, {"books": [], "icon": "📺", "id": "disney", "title": "Disney Fun to Read"}, {"books": [], "icon": "📖", "id": "ready", "title": "Ready to Read"}, {"books": [{"id": "sw04", "t": "I Am Active", "url": ""}, {"id": "sw32", "t": "At Grandma’s House", "url": ""}, {"id": "sw21", "t": "Count on Me", "url": ""}, {"id": "sw06", "t": "I Like the Spring!", "url": ""}, {"id": "sw30", "t": "What Has Stripes?", "url": ""}, {"id": "sw45", "t": "We Like Birthdays", "url": ""}, {"id": "sw14", "t": "We Have Fruit", "url": ""}, {"id": "sw41", "t": "My Home", "url": ""}, {"id": "sw17", "t": "Animal Babies", "url": ""}, {"id": "sw01", "t": "Animals on the Farm", "url": ""}, {"id": "sw19", "t": "Count Around the Room", "url": ""}, {"id": "sw38", "t": "Jobs Around Town", "url": ""}, {"id": "sw37", "t": "In the Band", "url": ""}, {"id": "sw26", "t": "Look at the Shapes", "url": ""}, {"id": "sw05", "t": "I Go!", "url": ""}, {"id": "sw33", "t": "At My School", "url": ""}, {"id": "sw18", "t": "Big Pet, Little Pet", "url": ""}, {"id": "sw02", "t": "At the Shore", "url": ""}, {"id": "sw42", "t": "My Pet", "url": ""}, {"id": "sw25", "t": "Look at the Coins", "url": ""}, {"id": "sw16", "t": "What Goes Up?", "url": ""}, {"id": "sw48", "t": "On My Desk", "url": ""}, {"id": "sw43", "t": "My Town", "url": ""}, {"id": "sw10", "t": "Look at the Weather", "url": ""}, {"id": "sw34", "t": "Dad Likes New Clothes", "url": ""}, {"id": "sw08", "t": "Look and See", "url": ""}, {"id": "sw20", "t": "Count at the Baseball Field", "url": ""}, {"id": "sw39", "t": "My Family", "url": ""}, {"id": "sw23", "t": "Finding Shapes With Dad", "url": ""}, {"id": "sw09", "t": "Look at the Sky", "url": ""}, {"id": "sw35", "t": "I Like to Play Sports", "url": ""}, {"id": "sw28", "t": "Playtime at Home", "url": ""}, {"id": "sw15", "t": "We Like Vegetables", "url": ""}, {"id": "sw27", "t": "Our Tag Sale", "url": ""}, {"id": "sw13", "t": "They Grow Plants", "url": ""}, {"id": "sw44", "t": "We Go to School", "url": ""}, {"id": "sw11", "t": "See the Birds", "url": ""}, {"id": "sw36", "t": "In Our Town", "url": ""}, {"id": "sw31", "t": "What Is the Time?", "url": ""}, {"id": "sw46", "t": "When I Grow Up", "url": ""}, {"id": "sw24", "t": "Finding Stripes", "url": ""}, {"id": "sw03", "t": "Going Up and Down", "url": ""}, {"id": "sw07", "t": "In the Water", "url": ""}, {"id": "sw22", "t": "Counting With Mom", "url": ""}, {"id": "sw40", "t": "My Favorite Places", "url": ""}, {"id": "sw12", "t": "Snack Time", "url": ""}, {"id": "sw47", "t": "With My Friends", "url": ""}, {"id": "sw29", "t": "Time to Eat!", "url": ""}], "icon": "🖍️", "id": "sight", "title": "Sight word"}]}, "quizzes": {"fg01": [{"a": 0, "ko": "남자아이가 병에 잡은 것은?", "o": ["a fly", "a frog", "a bee"], "q": "What does the boy catch in a jar?"}, {"a": 1, "ko": "남자아이의 이름은?", "o": ["Max", "Buzz", "Tom"], "q": "What is the boy's name?"}, {"a": 2, "ko": "파리가 말할 수 있는 단어는?", "o": ["Hello", "Yes", "Buzz"], "q": "What word can the fly say?"}, {"a": 0, "ko": "Buzz와 Fly Guy가 간 곳은?", "o": ["The Amazing Pet Show", "the zoo", "the beach"], "q": "Where do Buzz and Fly Guy go?"}, {"a": 0, "ko": "Fly Guy는 똑똑한 파리일까요?", "o": ["Yes", "No"], "q": "Is Fly Guy a smart fly?"}], "fg02": [{"a": 1, "ko": "Fly Guy가 Buzz와 함께 간 곳은?", "o": ["the park", "school", "the store"], "q": "Where does Fly Guy go with Buzz?"}, {"a": 0, "ko": "급식 아주머니의 이름은?", "o": ["Roz", "Liz", "Sue"], "q": "What is the lunch lady's name?"}, {"a": 0, "ko": "Fly Guy가 학교에서 좋아하는 곳은?", "o": ["the lunchroom", "the gym", "the library"], "q": "What place does Fly Guy love at school?"}, {"a": 1, "ko": "Fly Guy는 ___이에요.", "o": ["bird", "fly", "bee"], "q": "Fly Guy is a ___."}], "fg03": [{"a": 0, "ko": "Buzz가 Fly Guy 없이 간 곳은?", "o": ["a picnic", "school", "a party"], "q": "Where did Buzz go without Fly Guy?"}, {"a": 1, "ko": "Fly Guy의 기분은 어땠나요?", "o": ["happy", "sad and hungry", "sleepy"], "q": "How did Fly Guy feel?"}, {"a": 2, "ko": "사람들이 파리에게 하는 말은?", "o": ["Hello!", "Come here!", "Shoo!"], "q": "What do people say to flies?"}, {"a": 0, "ko": "Fly Guy가 찾아다닌 것은?", "o": ["his favorite food", "a new house", "a toy"], "q": "What did Fly Guy look for?"}], "fg04": [{"a": 1, "ko": "Buzz가 찾아간 사람은?", "o": ["his teacher", "Grandma", "a friend"], "q": "Who does Buzz visit?"}, {"a": 0, "ko": "할머니가 사는 곳은?", "o": ["on a farm", "in a big city", "at the beach"], "q": "Where does Grandma live?"}, {"a": 1, "ko": "Fly Guy를 삼킨 사람은?", "o": ["Buzz", "Grandma", "Dad"], "q": "Who swallows Fly Guy?"}, {"a": 0, "ko": "이 이야기는 옛날 ___과 비슷해요.", "o": ["song", "movie", "game"], "q": "This story is like an old ___."}], "fg05": [{"a": 0, "ko": "Buzz의 가족이 떠난 곳은?", "o": ["on a road trip", "to school", "to bed"], "q": "Where does Buzz's family go?"}, {"a": 1, "ko": "엄마 아빠가 Fly Guy에게 한 말은?", "o": ["He should drive.", "He should stay home.", "He should swim."], "q": "What did Mom and Dad say about Fly Guy?"}, {"a": 2, "ko": "바닷가에서 Fly Guy가 나타난 곳은?", "o": ["in a hat", "in a bucket", "in a shell"], "q": "Where did Fly Guy show up at the beach?"}, {"a": 0, "ko": "가족에게 무슨 일이 생겼나요?", "o": ["They got lost.", "They got a dog.", "They got sick."], "q": "What happened to the family?"}, {"a": 1, "ko": "누가 가족을 도와줬나요?", "o": ["Dad", "Fly Guy", "a police officer"], "q": "Who saved the day?"}], "fg06": [{"a": 1, "ko": "Fly Guy가 하는 운동은?", "o": ["soccer", "football", "baseball"], "q": "What sport does Fly Guy play?"}, {"a": 0, "ko": "Fly Guy가 들어간 것은?", "o": ["team", "band", "class"], "q": "Fly Guy joins a ___."}, {"a": 1, "ko": "사람들은 ___ 때 \"Hooray!\"라고 외쳐요.", "o": ["sad", "happy", "sleepy"], "q": "People say \"Hooray!\" when they are ___."}], "fg07": [{"a": 1, "ko": "Buzz와 Fly Guy가 하는 놀이는?", "o": ["tag", "hide-and-seek", "soccer"], "q": "What game do Buzz and Fly Guy play?"}, {"a": 0, "ko": "Fly Guy가 숨은 곳은?", "o": ["in a garbage can", "under a bed", "in a box"], "q": "Where does Fly Guy hide?"}, {"a": 2, "ko": "트럭이 Fly Guy를 데려간 곳은?", "o": ["to the zoo", "to school", "to the dump"], "q": "Where does the truck take Fly Guy?"}, {"a": 0, "ko": "쓰레기장에서 Buzz가 본 것은?", "o": ["lots of flies", "lots of dogs", "lots of cars"], "q": "What does Buzz see at the dump?"}], "fg08": [{"a": 1, "ko": "Fly Guy가 만난 친구는?", "o": ["Spider Girl", "Fly Girl", "Super Bee"], "q": "Who does Fly Guy meet?"}, {"a": 0, "ko": "Fly Girl의 친구 여자아이 이름은?", "o": ["Liz", "Roz", "Mom"], "q": "What is the name of Fly Girl's friend?"}, {"a": 2, "ko": "Fly Girl은 ___예요.", "o": ["cat", "bird", "fly"], "q": "Fly Girl is a ___."}], "fg09": [{"a": 0, "ko": "Buzz가 만든 것은?", "o": ["a comic book", "a cake", "a kite"], "q": "What does Buzz make?"}, {"a": 1, "ko": "Buzz Boy와 Fly Guy는 ___예요.", "o": ["doctors", "superheroes", "farmers"], "q": "Buzz Boy and Fly Guy are ___."}, {"a": 2, "ko": "Buzz Boy는 누구일까요?", "o": ["Dad", "Grandma", "Buzz"], "q": "Who is Buzz Boy?"}], "fg10": [{"a": 0, "ko": "Buzz의 반이 간 곳은?", "o": ["on a field trip", "to the beach", "home"], "q": "Where does Buzz's class go?"}, {"a": 2, "ko": "어떤 공장에 갔나요?", "o": ["a toy factory", "a candy factory", "a flyswatter factory"], "q": "What factory do they visit?"}, {"a": 0, "ko": "파리채는 무엇에 쓰나요?", "o": ["hitting flies", "eating soup", "drawing"], "q": "What is a flyswatter for?"}], "fg11": [{"a": 1, "ko": "탈 수 있는 것은?", "o": ["a sandwich", "a bike", "a book"], "q": "Which one can you ride?"}, {"a": 0, "ko": "하늘을 나는 것은?", "o": ["an airplane", "a car", "a boat"], "q": "Which one flies in the sky?"}, {"a": 2, "ko": "물 위로 가는 것은?", "o": ["a train", "a bike", "a ship"], "q": "Which one goes on the water?"}], "fg12": [{"a": 0, "ko": "Buzz의 가족이 밥을 먹은 곳은?", "o": ["at a fancy restaurant", "at school", "at a picnic"], "q": "Where does Buzz's family eat?"}, {"a": 1, "ko": "Fly Guy가 빠진 곳은?", "o": ["on a cake", "in the soup", "in a cup"], "q": "Where does Fly Guy land?"}, {"a": 2, "ko": "근사한 식당에서는 ___해야 해요.", "o": ["yell", "run around", "use good manners"], "q": "At a fancy restaurant, you should ___."}], "fg13": [{"a": 0, "ko": "Frankenfly는 일종의 ___예요.", "o": ["monster", "food", "car"], "q": "A Frankenfly is a kind of ___."}, {"a": 1, "ko": "\"조금 무서운\"이라는 뜻의 단어는?", "o": ["sunny", "spooky", "sleepy"], "q": "Which word means \"a little scary\"?"}, {"a": 2, "ko": "Fly Guy의 가장 친한 친구는?", "o": ["Roz", "Liz", "Buzz"], "q": "Who is Fly Guy's best friend?"}], "fg14": [{"a": 0, "ko": "Fly Guy에게 새 묘기를 가르쳐 준 사람은?", "o": ["Buzz", "Grandma", "Liz"], "q": "Who teaches Fly Guy new tricks?"}, {"a": 1, "ko": "Fly Guy가 펼친 것은?", "o": ["a hat", "a show", "a sock"], "q": "What does Fly Guy put on?"}, {"a": 2, "ko": "마지막에 Fly Guy는?", "o": ["falls asleep", "goes home", "saves the day"], "q": "In the end, Fly Guy ___."}], "fg15": [{"a": 0, "ko": "Buzz의 숙제는?", "o": ["write a fairy tale", "do math", "draw a dog"], "q": "What homework does Buzz have?"}, {"a": 1, "ko": "Buzz를 도와준 것은?", "o": ["Dad", "Fly Guy", "Roz"], "q": "Who helps Buzz?"}, {"a": 2, "ko": "이야기 속 왕자는?", "o": ["a frog", "Buzz", "Fly Guy"], "q": "Who is the prince in the story?"}], "fg16": [{"a": 0, "ko": "무슨 날 밤인가요?", "o": ["Christmas Eve", "Halloween", "a birthday"], "q": "What night is it?"}, {"a": 1, "ko": "Fly Guy에게 없는 것은?", "o": ["a bed", "a present for Buzz", "wings"], "q": "What does Fly Guy not have?"}, {"a": 2, "ko": "Fly Guy는 ___가 돼요.", "o": ["pirate", "chef", "ninja"], "q": "Fly Guy becomes a ___."}], "fg17": [{"a": 0, "ko": "Fly Guy가 보고 싶어 한 것은?", "o": ["his family", "his teacher", "his toy"], "q": "Who does Fly Guy miss?"}, {"a": 1, "ko": "그들이 연 것은?", "o": ["a test", "a family reunion", "a race"], "q": "What do they have?"}, {"a": 0, "ko": "Fly Guy의 가족은 대가족일까요?", "o": ["Yes", "No"], "q": "Does Fly Guy have a big family?"}], "fg18": [{"a": 1, "ko": "외계인은 ___에서 와요.", "o": ["the ocean", "outer space", "a farm"], "q": "Aliens come from ___."}, {"a": 0, "ko": "우주로 날아가는 것은?", "o": ["a spaceship", "a bus", "a bike"], "q": "Which one flies to space?"}, {"a": 2, "ko": "Fly Guy의 가장 친한 친구는?", "o": ["an alien", "Liz", "Buzz"], "q": "Who is Fly Guy's best friend?"}], "fg19": [{"a": 0, "ko": "Fly Guy가 간식을 먹은 곳은?", "o": ["a radioactive trash can", "the fridge", "a picnic"], "q": "Where does Fly Guy get a snack?"}, {"a": 1, "ko": "Fly Guy는 얼마나 커졌나요?", "o": ["5 feet", "50 feet", "1 foot"], "q": "How tall does Fly Guy grow?"}, {"a": 2, "ko": "Buzz를 도와준 사람은?", "o": ["a chef", "a farmer", "a scientist"], "q": "Who helps Buzz?"}, {"a": 0, "ko": "그들이 하려는 것은?", "o": ["shrink Fly Guy", "paint Fly Guy", "hide Fly Guy"], "q": "What do they want to do?"}], "sw01": [{"a": 2, "ko": "우리는 소 몇 마리를 봐요.", "o": ["me", "is", "some"], "q": "We see ___ cows."}, {"a": 1, "ko": "그림에 맞는 단어는?", "o": ["sheep", "pigs", "cows"], "pic": "🐷", "q": "Which word matches the picture?"}, {"ko": "우리는 돼지 몇 마리를 봐요.", "q": "We ___ some pigs.", "t": "spell", "w": "see"}, {"ko": "소", "pic": "🐄", "t": "spell", "w": "cows"}, {"ko": "우리는 말 몇 마리를 봐요.", "s": ["We", "see", "some", "horses."], "t": "order"}], "sw02": [{"a": 2, "ko": "우리는 게를 봐요.", "o": ["look", "we", "the"], "q": "We look at ___ crab."}, {"a": 2, "ko": "그림에 맞는 단어는?", "o": ["whale", "crab", "snail"], "pic": "🐌", "q": "Which word matches the picture?"}, {"ko": "우리는 고래를 봐요.", "q": "We ___ at the whale.", "t": "spell", "w": "look"}, {"ko": "게", "pic": "🦀", "t": "spell", "w": "crab"}, {"ko": "우리는 불가사리를 봐요.", "s": ["We", "look", "at", "the", "starfish."], "t": "order"}], "sw03": [{"a": 1, "ko": "그들은 언덕을 올라가요.", "o": ["is", "up", "with"], "q": "They go ___ the hill."}, {"a": 2, "ko": "그림에 맞는 단어는?", "o": ["hill", "steps", "slide"], "pic": "🛝", "q": "Which word matches the picture?"}, {"ko": "그들은 미끄럼틀을 내려가요.", "q": "They go ___ the slide.", "t": "spell", "w": "down"}, {"ko": "밧줄", "pic": "🪢", "t": "spell", "w": "rope"}, {"ko": "그들은 계단을 올라가요.", "s": ["They", "go", "up", "the", "steps."], "t": "order"}], "sw04": [{"a": 1, "ko": "나는 달리고 있어요.", "o": ["are", "am", "is"], "q": "I ___ running."}, {"a": 1, "ko": "그림에 맞는 단어는?", "o": ["kicking", "swimming", "running"], "pic": "🏊", "q": "Which word matches the picture?"}, {"ko": "나는 점프하고 있어요.", "q": "I ___ jumping.", "t": "spell", "w": "am"}, {"ko": "점프하기", "pic": "🤸", "t": "spell", "w": "jumping"}, {"ko": "나는 수영하고 있어요.", "s": ["I", "am", "swimming."], "t": "order"}], "sw05": [{"a": 1, "ko": "나는 버스를 타고 가요.", "o": ["at", "in", "the"], "q": "I go ___ a bus."}, {"a": 2, "ko": "그림에 맞는 단어는?", "o": ["car", "truck", "van"], "pic": "🚐", "q": "Which word matches the picture?"}, {"ko": "나는 자동차를 타고 가요.", "q": "I ___ in a car.", "t": "spell", "w": "go"}, {"ko": "버스", "pic": "🚌", "t": "spell", "w": "bus"}, {"ko": "나는 트럭을 타고 가요.", "s": ["I", "go", "in", "a", "truck."], "t": "order"}], "sw06": [{"a": 0, "ko": "나는 꽃이 좋아요.", "o": ["like", "have", "look"], "q": "I ___ the flowers."}, {"a": 2, "ko": "그림에 맞는 단어는?", "o": ["leaves", "bushes", "flowers"], "pic": "🌷", "q": "Which word matches the picture?"}, {"ko": "나는 알이 좋아요.", "q": "I ___ the eggs.", "t": "spell", "w": "like"}, {"ko": "알", "pic": "🥚", "t": "spell", "w": "eggs"}, {"ko": "나는 봄이 좋아요.", "s": ["I", "like", "the", "spring."], "t": "order"}], "sw07": [{"a": 1, "ko": "나는 수영장에서 놀아요.", "o": ["is", "in", "me"], "q": "I play ___ the pool."}, {"a": 1, "ko": "그림에 맞는 단어는?", "o": ["river", "fountain", "lake"], "pic": "⛲", "q": "Which word matches the picture?"}, {"ko": "나는 호수에서 놀아요.", "q": "I ___ in the lake.", "t": "spell", "w": "play"}, {"ko": "수영장", "pic": "🏊", "t": "spell", "w": "pool"}, {"ko": "나는 물에서 놀아요.", "s": ["I", "play", "in", "the", "water."], "t": "order"}], "sw08": [{"a": 1, "ko": "저 산을 보세요.", "o": ["I", "that", "me"], "q": "Look at ___ mountain."}, {"a": 1, "ko": "그림에 맞는 단어는?", "o": ["desert", "forest", "river"], "pic": "🌲", "q": "Which word matches the picture?"}, {"ko": "저 강을 보세요.", "q": "Look at ___ river.", "t": "spell", "w": "that"}, {"ko": "강", "pic": "🏞️", "t": "spell", "w": "river"}, {"ko": "저 폭포를 보세요.", "s": ["Look", "at", "that", "waterfall."], "t": "order"}], "sw09": [{"a": 0, "ko": "너는 달을 볼 수 있어요.", "o": ["You", "Is", "The"], "q": "___ can see the moon."}, {"a": 2, "ko": "그림에 맞는 단어는?", "o": ["stars", "sun", "moon"], "pic": "🌙", "q": "Which word matches the picture?"}, {"ko": "너는 별을 볼 수 있어요.", "q": "___ can see the stars.", "t": "spell", "w": "you"}, {"ko": "해", "pic": "☀️", "t": "spell", "w": "sun"}, {"ko": "너는 구름을 볼 수 있어요.", "s": ["You", "can", "see", "the", "clouds."], "t": "order"}], "sw10": [{"a": 0, "ko": "나는 비를 볼 수 있어요.", "o": ["can", "is", "the"], "q": "I ___ see the rain."}, {"a": 0, "ko": "그림에 맞는 단어는?", "o": ["lightning", "snow", "wind"], "pic": "⚡", "q": "Which word matches the picture?"}, {"ko": "나는 해를 볼 수 있어요.", "q": "I can ___ the sun.", "t": "spell", "w": "see"}, {"ko": "눈", "pic": "❄️", "t": "spell", "w": "snow"}, {"ko": "나는 비를 볼 수 있어요.", "s": ["I", "can", "see", "the", "rain."], "t": "order"}], "sw11": [{"a": 0, "ko": "부엉이가 보이나요?", "o": ["Do", "Is", "Are"], "q": "___ you see the owl?"}, {"a": 2, "ko": "그림에 맞는 단어는?", "o": ["owl", "swan", "eagle"], "pic": "🦅", "q": "Which word matches the picture?"}, {"ko": "오리가 보이나요?", "q": "Do you ___ the duck?", "t": "spell", "w": "see"}, {"ko": "백조", "pic": "🦢", "t": "spell", "w": "swan"}, {"ko": "펠리컨이 보이나요?", "s": ["Do", "you", "see", "the", "pelican?"], "t": "order"}], "sw12": [{"a": 0, "ko": "그들은 치즈를 조금 먹었어요.", "o": ["some", "is", "me"], "q": "They had ___ cheese."}, {"a": 1, "ko": "그림에 맞는 단어는?", "o": ["celery", "pretzels", "crackers"], "pic": "🥨", "q": "Which word matches the picture?"}, {"ko": "그들은 프레첼을 조금 먹었어요.", "q": "They had ___ pretzels.", "t": "spell", "w": "some"}, {"ko": "치즈", "pic": "🧀", "t": "spell", "w": "cheese"}, {"ko": "그들은 건포도를 조금 먹었어요.", "s": ["They", "had", "some", "raisins."], "t": "order"}], "sw13": [{"a": 1, "ko": "그들은 옥수수를 갖게 될 거예요.", "o": ["is", "will", "are"], "q": "They ___ have corn."}, {"a": 0, "ko": "그림에 맞는 단어는?", "o": ["tomatoes", "pumpkins", "corn"], "pic": "🍅", "q": "Which word matches the picture?"}, {"ko": "그들은 호박을 갖게 될 거예요.", "q": "They ___ have pumpkins.", "t": "spell", "w": "will"}, {"ko": "옥수수", "pic": "🌽", "t": "spell", "w": "corn"}, {"ko": "그들은 수박을 갖게 될 거예요.", "s": ["They", "will", "have", "watermelon."], "t": "order"}], "sw14": [{"a": 2, "ko": "우리는 사과가 있어요.", "o": ["has", "is", "have"], "q": "We ___ apples."}, {"a": 2, "ko": "그림에 맞는 단어는?", "o": ["apples", "pears", "cherries"], "pic": "🍒", "q": "Which word matches the picture?"}, {"ko": "우리는 배가 있어요.", "q": "We ___ pears.", "t": "spell", "w": "have"}, {"ko": "배", "pic": "🍐", "t": "spell", "w": "pears"}, {"ko": "우리는 수박이 있어요.", "s": ["We", "have", "watermelons."], "t": "order"}], "sw15": [{"a": 2, "ko": "우리는 모두 당근을 좋아해요.", "o": ["is", "the", "all"], "q": "We ___ like carrots."}, {"a": 2, "ko": "그림에 맞는 단어는?", "o": ["carrots", "peppers", "cucumbers"], "pic": "🥒", "q": "Which word matches the picture?"}, {"ko": "우리는 모두 콩을 좋아해요.", "q": "We ___ like beans.", "t": "spell", "w": "all"}, {"ko": "콩", "pic": "🫘", "t": "spell", "w": "beans"}, {"ko": "우리는 모두 피망을 좋아해요.", "s": ["We", "all", "like", "peppers."], "t": "order"}], "sw16": [{"a": 0, "ko": "저 연이 올라가요.", "o": ["up", "is", "the"], "q": "That kite goes ___."}, {"a": 0, "ko": "그림에 맞는 단어는?", "o": ["rocket", "plane", "ball"], "pic": "🚀", "q": "Which word matches the picture?"}, {"ko": "저 풍선이 올라가요.", "q": "That balloon ___ up.", "t": "spell", "w": "goes"}, {"ko": "연", "pic": "🪁", "t": "spell", "w": "kite"}, {"ko": "저 비행기가 올라가요.", "s": ["That", "plane", "goes", "up."], "t": "order"}], "sw17": [{"a": 0, "ko": "나는 강아지들과 놀아요.", "o": ["with", "at", "to"], "q": "I play ___ the puppies."}, {"a": 1, "ko": "그림에 맞는 단어는?", "o": ["lambs", "chick", "bunnies"], "pic": "🐥", "q": "Which word matches the picture?"}, {"ko": "나는 새끼 고양이들과 놀아요.", "q": "I ___ with the kittens.", "t": "spell", "w": "play"}, {"ko": "새끼 양", "pic": "🐑", "t": "spell", "w": "lambs"}, {"ko": "나는 토끼들과 놀아요.", "s": ["I", "play", "with", "the", "bunnies."], "t": "order"}], "sw18": [{"a": 1, "ko": "말은 커요. 토끼는 작아요.", "o": ["are", "little", "big"], "q": "The horse is big. The rabbit is ___."}, {"a": 2, "ko": "그림에 맞는 단어는?", "o": ["dog", "cat", "rabbit"], "pic": "🐰", "q": "Which word matches the picture?"}, {"ko": "이것은 작은 새예요.", "q": "___ is a little bird.", "t": "spell", "w": "this"}, {"ko": "고양이", "pic": "🐱", "t": "spell", "w": "cat"}, {"ko": "이것은 큰 개예요.", "s": ["This", "is", "a", "big", "dog."], "t": "order"}], "sw19": [{"a": 1, "ko": "그는 의자가 두 개 있어요.", "o": ["have", "has", "am"], "q": "He ___ two chairs."}, {"a": 1, "ko": "그림에 맞는 단어는?", "o": ["hats", "shells", "chairs"], "pic": "🐚", "q": "Which word matches the picture?"}, {"ko": "그는 침대가 있어요.", "q": "___ has a bed.", "t": "spell", "w": "he"}, {"ko": "침대", "pic": "🛏️", "t": "spell", "w": "bed"}, {"ko": "그는 모자가 세 개 있어요.", "s": ["He", "has", "three", "hats."], "t": "order"}], "sw20": [{"a": 1, "ko": "우리는 방망이가 있어요.", "o": ["is", "have", "has"], "q": "We ___ bats."}, {"a": 2, "ko": "그림에 맞는 단어는?", "o": ["bats", "caps", "baseballs"], "pic": "⚾", "q": "Which word matches the picture?"}, {"ko": "우리는 글러브가 있어요.", "q": "We ___ gloves.", "t": "spell", "w": "have"}, {"ko": "모자", "pic": "🧢", "t": "spell", "w": "caps"}, {"ko": "우리는 글러브가 있어요.", "s": ["We", "have", "gloves."], "t": "order"}], "sw21": [{"a": 1, "ko": "그녀는 손가락이 열 개 있어요.", "o": ["have", "has", "is"], "q": "She ___ ten fingers."}, {"a": 2, "ko": "그림에 맞는 단어는?", "o": ["feet", "hands", "nose"], "pic": "👃", "q": "Which word matches the picture?"}, {"ko": "그녀는 발이 두 개 있어요.", "q": "___ has two feet.", "t": "spell", "w": "she"}, {"ko": "발", "pic": "🦶", "t": "spell", "w": "feet"}, {"ko": "그녀는 손이 두 개 있어요.", "s": ["She", "has", "two", "hands."], "t": "order"}], "sw22": [{"a": 1, "ko": "엄마와 나는 개미를 봐요.", "o": ["the", "and", "is"], "q": "Mom ___ I see ants."}, {"a": 2, "ko": "그림에 맞는 단어는?", "o": ["ants", "beetles", "butterfly"], "pic": "🦋", "q": "Which word matches the picture?"}, {"ko": "엄마와 나는 거미를 봐요.", "q": "Mom ___ I see spiders.", "t": "spell", "w": "and"}, {"ko": "개미", "pic": "🐜", "t": "spell", "w": "ants"}, {"ko": "엄마와 나는 딱정벌레를 봐요.", "s": ["Mom", "and", "I", "see", "beetles."], "t": "order"}], "sw23": [{"a": 1, "ko": "아빠가 “동그라미를 봐.”라고 말했어요.", "o": ["the", "said", "see"], "q": "Dad ___, “See the circle.”"}, {"a": 2, "ko": "그림에 맞는 단어는?", "o": ["circle", "square", "triangle"], "pic": "🔺", "q": "Which word matches the picture?"}, {"ko": "아빠가 “정사각형을 봐.”라고 말했어요.", "q": "Dad ___, “See the square.”", "t": "spell", "w": "said"}, {"ko": "동그라미", "pic": "⚪", "t": "spell", "w": "circle"}, {"ko": "직사각형을 봐요.", "s": ["See", "the", "rectangle."], "t": "order"}], "sw24": [{"a": 1, "ko": "줄무늬가 있는 의자를 보세요.", "o": ["is", "with", "to"], "q": "See the chairs ___ stripes."}, {"a": 2, "ko": "그림에 맞는 단어는?", "o": ["sandals", "sails", "umbrellas"], "pic": "⛱️", "q": "Which word matches the picture?"}, {"ko": "줄무늬가 있는 공을 보세요.", "q": "See the balls ___ stripes.", "t": "spell", "w": "with"}, {"ko": "공", "pic": "🏐", "t": "spell", "w": "balls"}, {"ko": "줄무늬가 있는 돛을 보세요.", "s": ["See", "the", "sails", "with", "stripes."], "t": "order"}], "sw25": [{"a": 0, "ko": "여기 1센트 동전이 있어요.", "o": ["is", "are", "am"], "q": "Here ___ a penny."}, {"a": 0, "ko": "25센트 동전은 어느 것일까요?", "o": ["quarter", "nickel", "dime"], "pic": "🪙", "q": "Which coin is worth 25 cents?"}, {"ko": "여기 10센트 동전이 있어요.", "q": "___ is a dime.", "t": "spell", "w": "here"}, {"ko": "10센트 동전", "pic": "🪙", "t": "spell", "w": "dime"}, {"ko": "여기 5센트 동전이 있어요.", "s": ["Here", "is", "a", "nickel."], "t": "order"}], "sw26": [{"a": 0, "ko": "동그라미가 보이나요?", "o": ["see", "play", "go"], "q": "Can you ___ the circle?"}, {"a": 2, "ko": "그림에 맞는 단어는?", "o": ["circle", "square", "triangle"], "pic": "🔺", "q": "Which word matches the picture?"}, {"ko": "정사각형이 보이나요?", "q": "___ you see the square?", "t": "spell", "w": "can"}, {"ko": "정사각형", "pic": "🟥", "t": "spell", "w": "square"}, {"ko": "직사각형이 보이나요?", "s": ["Can", "you", "see", "the", "rectangle?"], "t": "order"}], "sw27": [{"a": 1, "ko": "우리는 1달러를 받아요.", "o": ["gets", "get", "is"], "q": "We ___ a dollar."}, {"a": 2, "ko": "1센트 동전은 어느 것일까요?", "o": ["quarter", "dime", "penny"], "pic": "🪙", "q": "Which coin is worth 1 cent?"}, {"ko": "우리는 1센트 동전을 받아요.", "q": "We ___ a penny.", "t": "spell", "w": "get"}, {"ko": "달러", "pic": "💵", "t": "spell", "w": "dollar"}, {"ko": "우리는 25센트 동전을 받아요.", "s": ["We", "get", "a", "quarter."], "t": "order"}], "sw28": [{"a": 0, "ko": "그들은 인형을 가지고 놀아요.", "o": ["with", "at", "to"], "q": "They play ___ dolls."}, {"a": 2, "ko": "그림에 맞는 단어는?", "o": ["planes", "cars", "boats"], "pic": "⛵", "q": "Which word matches the picture?"}, {"ko": "그들은 자동차를 가지고 놀아요.", "q": "___ play with cars.", "t": "spell", "w": "they"}, {"ko": "인형", "pic": "🪆", "t": "spell", "w": "dolls"}, {"ko": "그들은 비행기를 가지고 놀아요.", "s": ["They", "play", "with", "planes."], "t": "order"}], "sw29": [{"a": 1, "ko": "원숭이들은 9시에 먹어요.", "o": ["in", "at", "the"], "q": "The monkeys eat ___ 9 o'clock."}, {"a": 2, "ko": "북극곰들은 몇 시에 먹나요?", "o": ["at 8 o'clock", "at 12 o'clock", "at 10 o'clock"], "pic": "🕙", "q": "When do the polar bears eat?"}, {"a": 0, "ko": "11시에 먹는 것은 누구일까요?", "o": ["the zebras", "the elephants", "the children"], "pic": "🦓", "q": "Who eats at 11 o'clock?"}, {"ko": "아이들은 12시에 먹어요.", "q": "The children ___ at 12 o'clock.", "t": "spell", "w": "eat"}, {"ko": "코끼리들", "pic": "🐘", "t": "spell", "w": "elephants"}, {"ko": "코끼리들은 8시에 먹어요.", "s": ["The", "elephants", "eat", "at", "8", "o'clock."], "t": "order"}], "sw30": [{"a": 2, "ko": "얼룩말은 줄무늬가 있어요.", "o": ["is", "have", "has"], "q": "The zebra ___ stripes."}, {"a": 2, "ko": "그림에 맞는 단어는?", "o": ["zebra", "snake", "tiger"], "pic": "🐯", "q": "Which word matches the picture?"}, {"ko": "호랑이는 줄무늬가 있어요.", "q": "___ tiger has stripes.", "t": "spell", "w": "the"}, {"ko": "물고기", "pic": "🐟", "t": "spell", "w": "fish"}, {"ko": "뱀은 줄무늬가 있어요.", "s": ["The", "snake", "has", "stripes."], "t": "order"}], "sw31": [{"a": 1, "ko": "2시예요.", "o": ["am", "is", "are"], "q": "It ___ two o'clock."}, {"a": 0, "ko": "몇 시일까요?", "o": ["four o'clock", "ten o'clock", "eight o'clock"], "pic": "🕓", "q": "What time is it?"}, {"ko": "10시예요.", "q": "___ is ten o'clock.", "t": "spell", "w": "it"}, {"ko": "여덟(8)", "pic": "🕗", "t": "spell", "w": "eight"}, {"ko": "9시예요.", "s": ["It", "is", "nine", "o'clock."], "t": "order"}], "sw32": [{"a": 2, "ko": "우리는 피자를 먹었어요.", "o": ["has", "are", "had"], "q": "We ___ pizza."}, {"a": 1, "ko": "그림에 맞는 단어는?", "o": ["fruit", "popcorn", "cheese"], "pic": "🍿", "q": "Which word matches the picture?"}, {"ko": "우리는 우유를 마셨어요.", "q": "We ___ milk.", "t": "spell", "w": "had"}, {"ko": "우유", "pic": "🥛", "t": "spell", "w": "milk"}, {"ko": "우리는 치즈를 먹었어요.", "s": ["We", "had", "cheese."], "t": "order"}], "sw33": [{"a": 0, "ko": "엄마는 간호사예요.", "o": ["is", "are", "am"], "q": "Mom ___ a nurse."}, {"a": 0, "ko": "그림에 맞는 단어는?", "o": ["teacher", "coach", "nurse"], "pic": "🧑‍🏫", "q": "Which word matches the picture?"}, {"ko": "엄마는 선생님이에요.", "q": "___ is a teacher.", "t": "spell", "w": "mom"}, {"ko": "간호사", "pic": "🩺", "t": "spell", "w": "nurse"}, {"ko": "엄마는 코치예요.", "s": ["Mom", "is", "a", "coach."], "t": "order"}], "sw34": [{"a": 0, "ko": "아빠는 코트를 원해요.", "o": ["wants", "want", "are"], "q": "Dad ___ a coat."}, {"a": 2, "ko": "그림에 맞는 단어는?", "o": ["vest", "coat", "shirt"], "pic": "👕", "q": "Which word matches the picture?"}, {"ko": "아빠는 모자를 원해요.", "q": "___ wants a hat.", "t": "spell", "w": "dad"}, {"ko": "코트", "pic": "🧥", "t": "spell", "w": "coat"}, {"ko": "아빠는 스웨터를 원해요.", "s": ["Dad", "wants", "a", "sweater."], "t": "order"}], "sw35": [{"a": 0, "ko": "나는 축구하는 것을 좋아해요.", "o": ["to", "the", "a"], "q": "I like ___ play soccer."}, {"a": 0, "ko": "그림에 맞는 단어는?", "o": ["basketball", "football", "soccer"], "pic": "🏀", "q": "Which word matches the picture?"}, {"ko": "나는 테니스 치는 것을 좋아해요.", "q": "I like to ___ tennis.", "t": "spell", "w": "play"}, {"ko": "테니스", "pic": "🎾", "t": "spell", "w": "tennis"}, {"ko": "나는 미식축구 하는 것을 좋아해요.", "s": ["I", "like", "to", "play", "football."], "t": "order"}], "sw36": [{"a": 0, "ko": "엄마는 은행에 가요.", "o": ["goes", "is", "go"], "q": "Mom ___ to the bank."}, {"a": 0, "ko": "그림에 맞는 단어는?", "o": ["flower shop", "museum", "bank"], "pic": "💐", "q": "Which word matches the picture?"}, {"ko": "엄마는 공원에 가요.", "q": "Mom ___ to the park.", "t": "spell", "w": "goes"}, {"ko": "공원", "pic": "🏞️", "t": "spell", "w": "park"}, {"ko": "엄마는 도서관에 가요.", "s": ["Mom", "goes", "to", "the", "library."], "t": "order"}], "sw37": [{"a": 0, "ko": "드럼을 보세요.", "o": ["at", "to", "in"], "q": "Look ___ the drums."}, {"a": 0, "ko": "그림에 맞는 단어는?", "o": ["trumpet", "guitar", "drums"], "pic": "🎺", "q": "Which word matches the picture?"}, {"ko": "피아노를 보세요.", "q": "___ at the piano.", "t": "spell", "w": "look"}, {"ko": "드럼", "pic": "🥁", "t": "spell", "w": "drums"}, {"ko": "기타를 보세요.", "s": ["Look", "at", "the", "guitar."], "t": "order"}], "sw38": [{"a": 1, "ko": "우리는 의사예요.", "o": ["is", "are", "am"], "q": "We ___ doctors."}, {"a": 0, "ko": "그림에 맞는 단어는?", "o": ["firefighters", "doctors", "chefs"], "pic": "🧑‍🚒", "q": "Which word matches the picture?"}, {"ko": "우리는 선생님이에요.", "q": "We ___ teachers.", "t": "spell", "w": "are"}, {"ko": "요리사들", "pic": "🧑‍🍳", "t": "spell", "w": "chefs"}, {"ko": "우리는 소방관이에요.", "s": ["We", "are", "firefighters."], "t": "order"}], "sw39": [{"a": 2, "ko": "이분은 우리 아빠예요.", "o": ["me", "I", "my"], "q": "This is ___ dad."}, {"a": 0, "ko": "그림에 맞는 단어는?", "o": ["brother", "dad", "mom"], "pic": "👦", "q": "Which word matches the picture?"}, {"ko": "이분은 우리 엄마예요.", "q": "___ is my mom.", "t": "spell", "w": "this"}, {"ko": "엄마", "pic": "👩", "t": "spell", "w": "mom"}, {"ko": "이것은 우리 가족이에요.", "s": ["This", "is", "my", "family."], "t": "order"}], "sw40": [{"a": 0, "ko": "나는 해변에 갔어요.", "o": ["went", "is", "am"], "q": "I ___ to the beach."}, {"a": 2, "ko": "그림에 맞는 단어는?", "o": ["lake", "beach", "aquarium"], "pic": "🐠", "q": "Which word matches the picture?"}, {"ko": "나는 수영장에 갔어요.", "q": "I ___ to the pool.", "t": "spell", "w": "went"}, {"ko": "해변", "pic": "🏖️", "t": "spell", "w": "beach"}, {"ko": "나는 놀이터에 갔어요.", "s": ["I", "went", "to", "the", "playground."], "t": "order"}], "sw41": [{"a": 0, "ko": "내 집을 보세요.", "o": ["my", "I", "me"], "q": "Look at ___ house."}, {"a": 2, "ko": "그림에 맞는 단어는?", "o": ["house", "igloo", "tent"], "pic": "⛺", "q": "Which word matches the picture?"}, {"ko": "내 텐트를 보세요.", "q": "___ at my tent.", "t": "spell", "w": "look"}, {"ko": "집", "pic": "🏠", "t": "spell", "w": "house"}, {"ko": "내 이글루를 보세요.", "s": ["Look", "at", "my", "igloo."], "t": "order"}], "sw42": [{"a": 1, "ko": "내 강아지는 나를 좋아해요.", "o": ["I", "me", "my"], "q": "My dog likes ___."}, {"a": 1, "ko": "그림에 맞는 단어는?", "o": ["bird", "fish", "horse"], "pic": "🐟", "q": "Which word matches the picture?"}, {"ko": "내 고양이는 나를 좋아해요.", "q": "My cat ___ me.", "t": "spell", "w": "likes"}, {"ko": "새", "pic": "🐦", "t": "spell", "w": "bird"}, {"ko": "내 말은 나를 좋아해요.", "s": ["My", "horse", "likes", "me."], "t": "order"}], "sw43": [{"a": 1, "ko": "여기는 우리 학교예요.", "o": ["me", "my", "I"], "q": "Here is ___ school."}, {"a": 2, "ko": "그림에 맞는 단어는?", "o": ["town", "street", "playground"], "pic": "🛝", "q": "Which word matches the picture?"}, {"ko": "여기는 우리 집이에요.", "q": "___ is my house.", "t": "spell", "w": "here"}, {"ko": "마을", "pic": "🏘️", "t": "spell", "w": "town"}, {"ko": "여기는 우리 동네 길이에요.", "s": ["Here", "is", "my", "street."], "t": "order"}], "sw44": [{"a": 2, "ko": "우리는 체육관에 가요.", "o": ["at", "is", "to"], "q": "We go ___ the gym."}, {"a": 0, "ko": "그림에 맞는 단어는?", "o": ["library", "classroom", "gym"], "pic": "📚", "q": "Which word matches the picture?"}, {"ko": "우리는 도서관에 가요.", "q": "We ___ to the library.", "t": "spell", "w": "go"}, {"ko": "체육관", "pic": "🤸", "t": "spell", "w": "gym"}, {"ko": "우리는 급식실에 가요.", "s": ["We", "go", "to", "the", "cafeteria."], "t": "order"}], "sw45": [{"a": 2, "ko": "우리는 케이크가 좋아요.", "o": ["see", "go", "like"], "q": "We ___ the cake."}, {"a": 0, "ko": "그림에 맞는 단어는?", "o": ["gifts", "hats", "cake"], "pic": "🎁", "q": "Which word matches the picture?"}, {"ko": "우리는 선물이 좋아요.", "q": "We like ___ gifts.", "t": "spell", "w": "the"}, {"ko": "케이크", "pic": "🎂", "t": "spell", "w": "cake"}, {"ko": "우리는 모자가 좋아요.", "s": ["We", "like", "the", "hats."], "t": "order"}], "sw46": [{"a": 2, "ko": "나는 조종사가 될 거예요.", "o": ["is", "go", "be"], "q": "I will ___ a pilot."}, {"a": 2, "ko": "그림에 맞는 단어는?", "o": ["pilot", "teacher", "farmer"], "pic": "🧑‍🌾", "q": "Which word matches the picture?"}, {"ko": "나는 의사가 될 거예요.", "q": "I ___ be a doctor.", "t": "spell", "w": "will"}, {"ko": "조종사", "pic": "🧑‍✈️", "t": "spell", "w": "pilot"}, {"ko": "나는 소방관이 될 거예요.", "s": ["I", "will", "be", "a", "firefighter."], "t": "order"}], "sw47": [{"a": 2, "ko": "우리는 모두 공원에 갔어요.", "o": ["are", "is", "went"], "q": "We all ___ to a park."}, {"a": 0, "ko": "그림에 맞는 단어는?", "o": ["mall", "restaurant", "park"], "pic": "🛍️", "q": "Which word matches the picture?"}, {"ko": "우리는 모두 쇼핑몰에 갔어요.", "q": "We ___ went to a mall.", "t": "spell", "w": "all"}, {"ko": "공원", "pic": "🏞️", "t": "spell", "w": "park"}, {"ko": "우리는 모두 바비큐 파티에 갔어요.", "s": ["We", "all", "went", "to", "a", "cookout."], "t": "order"}], "sw48": [{"a": 2, "ko": "펜들은 저기 있어요.", "o": ["the", "is", "there"], "q": "The pens are ___."}, {"a": 0, "ko": "그림에 맞는 단어는?", "o": ["pencils", "markers", "pens"], "pic": "✏️", "q": "Which word matches the picture?"}, {"ko": "크레용들은 저기 있어요.", "q": "The crayons ___ there.", "t": "spell", "w": "are"}, {"ko": "펜", "pic": "🖊️", "t": "spell", "w": "pens"}, {"ko": "지우개들은 저기 있어요.", "s": ["The", "erasers", "are", "there."], "t": "order"}]}};</script>
+<script>
+/* I can do it! — 독립 실행용 (Netlify)
+   책·시리즈·퀴즈: 구글 시트에서 읽어 옴
+   날짜·점수: 이 기기 localStorage / 녹음: 이 기기 IndexedDB */
+const SHEET_ID = "18xVXOhsfU-M-bdfIzOKrRFPN-IwW5JcMqg2ZDsXRsRo";
+const SHEET_EDIT = "https://docs.google.com/spreadsheets/d/" + SHEET_ID + "/edit";
+const KIDS = [{id:"gong",name:"공"},{id:"si",name:"시"},{id:"ha",name:"하"}];
+const SESSIONS = 10;
+const app = document.getElementById("app");
+
+let library = null;      // {series:[{id,title,icon,books:[{id,t,url,g}]}]}
+let quizzes = {};        // bookId -> [question]
+let libSource = "";      // "sheet" | "cache" | "builtin"
+let libTime = 0;
+let libErr = "";
+let loading = false;
+let quizState = null;
+let parentKid = "gong";
+let rec = null;
+let selSession = 1;
+const flash = {};        // key -> {text, err}
+
+/* ---------- helpers ---------- */
+function el(tag, attrs, ...kids){
+  const e = document.createElement(tag);
+  if (attrs) for (const [k,v] of Object.entries(attrs)) {
+    if (v == null || v === false) continue;
+    if (k === "class") e.className = v;
+    else if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+    else e.setAttribute(k, v === true ? "" : v);
+  }
+  for (const c of kids.flat()) if (c != null && c !== false) e.append(c.nodeType ? c : document.createTextNode(String(c)));
+  return e;
+}
+const safeUrl = u => (typeof u === "string" && /^https:\/\//.test(u.trim())) ? u.trim() : null;
+const kidOf = id => KIDS.find(k => k.id === id);
+const seriesOf = id => library && library.series.find(s => s.id === id);
+const pad = n => String(n).padStart(2,"0");
+const today = () => { const d = new Date(); return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate()); };
+const shortDate = s => { if (!s) return ""; const [,m,d] = s.split("-"); return Number(m)+"/"+Number(d); };
+function go(hash){ location.hash = hash; }
+function shuffle(a){ const r = a.slice(); for (let i=r.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); [r[i],r[j]] = [r[j],r[i]]; } return r; }
+function fileSafe(s){ return String(s).replace(/[^A-Za-z0-9가-힣]+/g,"-").replace(/^-|-$/g,""); }
+
+/* ---------- 영어 읽어 주기 (기기 내장 음성) ---------- */
+let enVoice = null;
+function pickVoice(){
+  try {
+    const vs = speechSynthesis.getVoices().filter(v => /^en[-_]/i.test(v.lang));
+    enVoice = vs.find(v => /en[-_]US/i.test(v.lang) && /Samantha|Google|Natural|Enhanced/i.test(v.name)) || vs.find(v => /en[-_]US/i.test(v.lang)) || vs[0] || null;
+  } catch(e){}
+}
+const canSpeak = "speechSynthesis" in window;
+if (canSpeak) { pickVoice(); try { speechSynthesis.onvoiceschanged = pickVoice; } catch(e){} }
+function say(text){
+  if (!canSpeak || !text) return;
+  try {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "en-US"; u.rate = 0.85; if (enVoice) u.voice = enVoice;
+    speechSynthesis.speak(u);
+  } catch(e){}
+}
+
+/* ---------- 기록 (이 기기) ---------- */
+const PKEY = "icandoit-progress-v1";
+let progress = {gong:{}, si:{}, ha:{}};
+try { const p = JSON.parse(localStorage.getItem(PKEY) || "null"); if (p && typeof p === "object") progress = Object.assign(progress, p); } catch(e){}
+function saveProgress(){ try { localStorage.setItem(PKEY, JSON.stringify(progress)); return true; } catch(e){ return false; } }
+function sessionsOf(kid, bid){ const p = progress[kid][bid]; return (p && p.sessions) || {}; }
+function countDone(kid, bid){ return Object.values(sessionsOf(kid,bid)).filter(s => s && (s.date || s.rec)).length; }
+function attemptsOf(kid, bid){ const p = progress[kid][bid]; return (p && p.quiz && Array.isArray(p.quiz.attempts)) ? p.quiz.attempts : []; }
+function writeProgress(kid, bid, mutate){
+  const body = progress[kid][bid] || {sessions:{}};
+  if (!body.sessions) body.sessions = {};
+  mutate(body);
+  progress[kid][bid] = body;
+  return saveProgress();
+}
+function countRecs(kid){ return Object.values(progress[kid]||{}).reduce((a,p)=> a + Object.values((p&&p.sessions)||{}).filter(s=>s&&s.rec).length, 0); }
+
+let idbp = null;
+function idb(){
+  if (!idbp) idbp = new Promise((res, rej) => {
+    try { const r = indexedDB.open("icandoit-audio", 1);
+      r.onupgradeneeded = () => r.result.createObjectStore("clips");
+      r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+    } catch(e){ rej(e); }
+  });
+  return idbp;
+}
+async function idbPut(key, blob){ const d = await idb(); return new Promise((res,rej)=>{ const t=d.transaction("clips","readwrite"); t.objectStore("clips").put(blob,key); t.oncomplete=res; t.onerror=()=>rej(t.error); }); }
+async function idbGet(key){ const d = await idb(); return new Promise((res,rej)=>{ const q=d.transaction("clips").objectStore("clips").get(key); q.onsuccess=()=>res(q.result||null); q.onerror=()=>rej(q.error); }); }
+async function idbDel(key){ const d = await idb(); return new Promise((res,rej)=>{ const t=d.transaction("clips","readwrite"); t.objectStore("clips").delete(key); t.oncomplete=res; t.onerror=()=>rej(t.error); }); }
+try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(()=>{}); } catch(e){}
+
+let urls = [];
+function audioFor(key){
+  const a = el("audio",{controls:true, preload:"metadata"});
+  idbGet(key).then(b => {
+    if (b) { const u = URL.createObjectURL(b); urls.push(u); a.src = u; }
+    else a.replaceWith(el("p",{class:"status"},"이 기기에는 녹음 파일이 없어요."));
+  }).catch(()=>{});
+  return a;
+}
+
+/* ---------- 구글 시트 읽기 ---------- */
+const LKEY = "icandoit-library-v1";
+function parseCSV(t){
+  const rows = []; let row = [], f = "", q = false;
+  for (let i=0;i<t.length;i++){
+    const c = t[i];
+    if (q) { if (c === '"') { if (t[i+1] === '"') { f += '"'; i++; } else q = false; } else f += c; }
+    else if (c === '"') q = true;
+    else if (c === ",") { row.push(f); f = ""; }
+    else if (c === "\n") { row.push(f); rows.push(row); row = []; f = ""; }
+    else if (c !== "\r") f += c;
+  }
+  if (f !== "" || row.length) { row.push(f); rows.push(row); }
+  return rows;
+}
+async function fetchTab(name, need){
+  const url = "https://docs.google.com/spreadsheets/d/" + SHEET_ID + "/gviz/tq?tqx=out:csv&headers=1&sheet=" + encodeURIComponent(name);
+  const r = await fetch(url, {cache:"no-store"});
+  if (!r.ok) throw new Error(name + " 탭을 읽지 못했어요 (" + r.status + ")");
+  const rows = parseCSV(await r.text());
+  const head = (rows[0] || []).map(h => h.trim());
+  for (const n of need) if (!head.includes(n)) throw new Error("‘" + name + "’ 탭에 ‘" + n + "’ 칸이 없어요");
+  return rows.slice(1).map(cells => { const o = {}; head.forEach((h,i) => { o[h] = (cells[i] || "").trim(); }); return o; });
+}
+const num = v => { const n = parseFloat(v); return isNaN(n) ? 9999 : n; };
+function buildFromRows(sRows, bRows, qRows){
+  const series = sRows.filter(r => r["시리즈ID"]).sort((a,b) => num(a["순서"]) - num(b["순서"]))
+    .map(r => ({id:r["시리즈ID"], title:r["이름"] || r["시리즈ID"], icon:r["그림"] || "📚", books:[]}));
+  const byId = {}; series.forEach(s => byId[s.id] = s);
+  bRows.filter(r => r["책ID"] && r["제목"] && byId[r["시리즈ID"]])
+    .sort((a,b) => num(a["순서"]) - num(b["순서"]))
+    .forEach(r => byId[r["시리즈ID"]].books.push({id:r["책ID"], t:r["제목"], url:r["영상 링크"] || "", g:r["묶음"] || ""}));
+  const qz = {};
+  qRows.filter(r => r["책ID"]).sort((a,b) => num(a["문제순서"]) - num(b["문제순서"])).forEach(r => {
+    const kind = r["종류"], pic = r["그림"], ko = r["한국어 뜻"], ans = r["정답"];
+    if (!ans) return;
+    let q;
+    if (kind === "철자") q = {t:"spell", w:ans, q:r["질문 / 힌트"]};
+    else if (kind === "순서") q = {t:"order", s:ans.split(/\s+/).filter(Boolean)};
+    else {
+      const wrong = [r["오답1"], r["오답2"], r["오답3"]].filter(Boolean);
+      if (!r["질문 / 힌트"] || !wrong.length) return;
+      q = {q:r["질문 / 힌트"], o:[ans].concat(wrong), a:0};
+    }
+    if (pic) q.pic = pic; if (ko) q.ko = ko;
+    (qz[r["책ID"]] = qz[r["책ID"]] || []).push(q);
+  });
+  return {library:{series}, quizzes:qz};
+}
+function applyData(d, source, time){
+  library = d.library; quizzes = d.quizzes || {}; libSource = source; libTime = time || Date.now();
+}
+async function loadSheet(){
+  if (loading) return; loading = true; libErr = ""; safeRender();
+  try {
+    const [s, b, q] = await Promise.all([
+      fetchTab("시리즈", ["시리즈ID","이름","그림","순서"]),
+      fetchTab("책", ["시리즈ID","책ID","순서","제목","영상 링크"]),
+      fetchTab("퀴즈", ["책ID","문제순서","종류","정답"])
+    ]);
+    const d = buildFromRows(s, b, q);
+    if (!d.library.series.length) throw new Error("시리즈 탭이 비어 있어요");
+    const now = Date.now();
+    applyData(d, "sheet", now);
+    try { localStorage.setItem(LKEY, JSON.stringify({data:d, time:now})); } catch(e){}
+  } catch(e){
+    libErr = (e && e.message) ? e.message : "시트를 읽지 못했어요";
+  }
+  loading = false; safeRender();
+}
+(function initData(){
+  try { const c = JSON.parse(localStorage.getItem(LKEY) || "null"); if (c && c.data && c.data.library) { applyData(c.data, "cache", c.time); return; } } catch(e){}
+  if (window.FALLBACK) applyData(window.FALLBACK, "builtin", 0);
+})();
+
+/* ---------- 퀴즈 공통 ---------- */
+const validQ = q => {
+  if (!q || typeof q !== "object") return false;
+  if (q.t === "spell") return typeof q.w === "string" && /^[A-Za-z'’.\- ]{1,20}$/.test(q.w);
+  if (q.t === "order") return Array.isArray(q.s) && q.s.length >= 2 && q.s.length <= 12;
+  return typeof q.q === "string" && Array.isArray(q.o) && q.o.length >= 2 && Number.isInteger(q.a) && q.a >= 0 && q.a < q.o.length;
+};
+const quizOf = bid => (quizzes[bid] || []).filter(validQ);
+function reshuffle(ix){ if (ix.length < 2) return ix; let r, n = 0; do { r = shuffle(ix); n++; } while (r.every((v,i) => v === i) && n < 10); return r; }
+function tilesFor(q){
+  if (q.t === "spell") return reshuffle(q.w.split("").map((_,i)=>i));
+  if (q.t === "order") return reshuffle(q.s.map((_,i)=>i));
+  return shuffle(q.o.map((_,i)=>i));
+}
+
+/* ---------- 화면 ---------- */
+function topBar(backHash, crumb){
+  return el("div",{class:"top"},
+    el("button",{class:"back", onclick:()=>go(backHash)},"← 뒤로"),
+    el("span",{class:"crumb"}, crumb));
+}
+function libNote(){
+  if (library) return null;
+  if (loading) return el("div",{class:"note"},"책 목록을 불러오는 중이에요…");
+  return el("div",{class:"note err"},"책 목록을 불러오지 못했어요. 인터넷 연결을 확인한 뒤 앱을 다시 열어 주세요.");
+}
+
+function viewHome(){
+  return el("div",{class:"home"},
+    el("h1",null,"I can do it!"),
+    el("p",{class:"tag"},"누구의 책장으로 갈까요?"),
+    el("div",{class:"kids"}, KIDS.map(k => el("button",{class:"kid "+k.id, onclick:()=>go(k.id), "aria-label":k.name+" 페이지"}, k.name))),
+    el("button",{class:"parentlink", onclick:()=>go("parent")},"부모 관리 페이지")
+  );
+}
+
+function viewKid(kid){
+  const k = kidOf(kid);
+  const color = {gong:"var(--k1)",si:"var(--k2)",ha:"var(--k3)"}[kid];
+  const wrap = el("div",null, topBar("", "I can do it!"),
+    el("h2",{class:"hello"}, el("span",{class:"badge", style:"background:"+color}, k.name), "의 책장"));
+  const note = libNote(); if (note) { wrap.append(note); return wrap; }
+  wrap.append(el("div",{class:"series"}, library.series.map(s =>
+    el("button",{class:"sbtn", onclick:()=>go(kid+"-"+s.id)},
+      el("span",{class:"pic","aria-hidden":"true"}, s.icon),
+      el("span",null, el("span",{class:"name"}, s.title), el("span",{class:"cnt"}, s.books.length ? (s.books.length+"권") : "책을 준비하고 있어요"))))));
+  return wrap;
+}
+
+function viewSeries(kid, sid){
+  const k = kidOf(kid), s = seriesOf(sid);
+  const wrap = el("div",null, topBar(kid, k.name+"의 책장"));
+  const note = libNote(); if (note) wrap.append(note);
+  if (!s) return wrap;
+  wrap.append(el("div",{class:"shead"}, el("span",{class:"pic","aria-hidden":"true"}, s.icon), el("h2",null,s.title)));
+  if (!s.books.length) { wrap.append(el("div",{class:"note"},"아직 책이 없어요. 구글 시트의 ‘책’ 탭에서 책을 추가해 주세요.")); return wrap; }
+  const groups = [];
+  s.books.forEach(b => { const g = b.g || ""; let cur = groups[groups.length-1]; if (!cur || cur.name !== g) { cur = {name:g, books:[]}; groups.push(cur); } cur.books.push(b); });
+  const named = groups.filter(g => g.name);
+  if (named.length > 1) wrap.append(el("div",{class:"gchips"}, named.map(g => el("button",{class:"gchip", onclick:()=>{ const h = document.getElementById("grp-"+groups.indexOf(g)); if (h) h.scrollIntoView({behavior:"smooth", block:"start"}); }}, g.name+" · "+g.books.length))));
+  groups.forEach((g, gi) => {
+    if (g.name) wrap.append(el("h3",{class:"ghead", id:"grp-"+gi}, g.name));
+    wrap.append(el("ul",{class:"books"}, g.books.map((b,i) => {
+      const c = countDone(kid, b.id);
+      return el("li",null, el("button",{class:"bk"+(c>=SESSIONS?" full":""), onclick:()=>{ selSession = 1; go(kid+"-"+sid+"-"+b.id); }},
+        el("span",{class:"no"}, String(i+1)), el("span",{class:"bt"}, b.t), el("span",{class:"pr"}, c+"/"+SESSIONS)));
+    })));
+  });
+  return wrap;
+}
+
+function viewBook(kid, sid, bid){
+  const k = kidOf(kid), s = seriesOf(sid);
+  const wrap = el("div",null, topBar(kid+"-"+sid, k.name+" · "+(s?s.title:"")));
+  const note = libNote(); if (note) wrap.append(note);
+  const b = s && s.books.find(x => x.id === bid);
+  if (!b) return wrap;
+  const url = safeUrl(b.url);
+  wrap.append(el("div",{class:"bhead"}, el("h2",null,b.t),
+    url ? el("a",{class:"watch", href:url, target:"_blank", rel:"noopener"},"▶ 영상 보기")
+        : el("span",{class:"watch off"},"영상 준비 중")));
+
+  const ss = sessionsOf(kid, bid);
+  const grid = el("div",{class:"sess", role:"group", "aria-label":"읽은 횟수"});
+  for (let n=1; n<=SESSIONS; n++){
+    const x = ss[n] || {};
+    grid.append(el("button",{class:"sn"+(x.date?" dated":"")+(n===selSession?" sel":""), "aria-pressed":String(n===selSession),
+      onclick:()=>{ if (rec) return; selSession = n; render(); const i = document.getElementById("dpick"); if (i) { i.focus(); try { i.showPicker && i.showPicker(); } catch(e){} } }},
+      el("span",{class:"n"}, String(n)), el("span",{class:"d"}, shortDate(x.date)), el("span",{class:"mic"}, x.rec ? "🎙" : "")));
+  }
+  wrap.append(grid);
+
+  const cur = ss[selSession] || {};
+  const key = kid+"|"+bid+"|"+selSession;
+  const status = el("p",{class:"status"}, cur.rec ? "녹음이 있어요. 다시 녹음하면 새 녹음으로 바뀌어요." : "책을 소리 내어 읽으며 녹음해 보세요.");
+  if (flash[key]) { status.className = "status" + (flash[key].err ? " err" : ""); status.textContent = flash[key].text; delete flash[key]; }
+  const dateInput = el("input",{type:"date", id:"dpick", "aria-label":selSession+"번째 읽은 날짜"});
+  dateInput.value = cur.date || "";
+  let lastSaved = cur.date || "";
+  const saveDate = (v) => {
+    if (v === lastSaved) return;
+    lastSaved = v;
+    const n = selSession;
+    writeProgress(kid, bid, body => { body.sessions[n] = Object.assign({}, body.sessions[n], {date: v || null}); });
+    if (!v) render(); else grid.children[n-1].classList.add("dated");
+  };
+  dateInput.addEventListener("change", () => saveDate(dateInput.value));
+  dateInput.addEventListener("input", () => saveDate(dateInput.value));
+  dateInput.addEventListener("blur", () => saveDate(dateInput.value));
+  const clearBtn = el("button",{class:"mini", type:"button", onclick:()=>{ dateInput.value = ""; saveDate(""); }},"날짜 지우기");
+  const recBtn = el("button",{class:"recbtn"}, cur.rec ? "🎙 다시 녹음하기" : "🎙 녹음 시작");
+  recBtn.onclick = () => toggleRecord(kid, bid, recBtn, status);
+  const panel = el("div",{class:"panel"},
+    el("p",{class:"ph"}, selSession+"번째 읽기"),
+    el("div",{class:"daterow"}, el("label",{for:"dpick"},"날짜"), dateInput, clearBtn),
+    recBtn, status);
+  if (cur.rec) panel.append(audioFor(key));
+  wrap.append(panel);
+  if (quizOf(bid).length) {
+    const at = attemptsOf(kid, bid); const last = at[at.length-1];
+    wrap.append(el("button",{class:"quizbtn", onclick:()=>{ quizState = null; go(kid+"-"+sid+"-"+bid+"-quiz"); }}, "🧩 퀴즈 풀기", last ? el("small",null,"지난번 "+last.score+"/"+last.total) : null));
+  }
+  return wrap;
+}
+
+/* ---------- 녹음 ---------- */
+function pickMime(){
+  if (!window.MediaRecorder) return "";
+  for (const m of ["audio/mp4","audio/webm;codecs=opus","audio/webm"]) { try { if (MediaRecorder.isTypeSupported(m)) return m; } catch(e){} }
+  return "";
+}
+async function toggleRecord(kid, bid, btn, status){
+  if (rec) { rec.recorder.stop(); return; }
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) {
+    status.className="status err"; status.textContent="이 브라우저에서는 녹음을 쓸 수 없어요. Safari나 Chrome 최신 버전으로 열어 주세요."; return;
+  }
+  let stream;
+  try { stream = await navigator.mediaDevices.getUserMedia({audio:true}); }
+  catch(e){ status.className="status err"; status.textContent="마이크를 쓸 수 없어요. 주소창 왼쪽 ‘가가(aA)’ → 웹사이트 설정 → 마이크를 ‘허용’으로 바꾼 뒤 다시 눌러 주세요."; return; }
+  const mime = pickMime();
+  let recorder;
+  try { recorder = mime ? new MediaRecorder(stream,{mimeType:mime}) : new MediaRecorder(stream); }
+  catch(e){ stream.getTracks().forEach(t=>t.stop()); status.className="status err"; status.textContent="녹음을 시작하지 못했어요. 새로고침한 뒤 다시 해 주세요."; return; }
+  const n = selSession, chunks = [], start = Date.now();
+  recorder.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+  const tick = () => { const s = Math.floor((Date.now()-start)/1000); btn.textContent = "■ 멈추기  " + Math.floor(s/60)+":"+pad(s%60); if (s >= 900 && recorder.state === "recording") recorder.stop(); };
+  recorder.onstop = async () => {
+    clearInterval(rec.iv); stream.getTracks().forEach(t=>t.stop());
+    rec = null; btn.classList.remove("on"); btn.textContent = "저장하는 중…"; btn.disabled = true;
+    const type = recorder.mimeType || mime || "audio/mp4";
+    const blob = new Blob(chunks, {type});
+    const key = kid+"|"+bid+"|"+n;
+    try {
+      if (!blob.size) throw new Error("empty");
+      await idbPut(key, blob);
+      writeProgress(kid, bid, body => { const s = body.sessions[n] || {}; body.sessions[n] = Object.assign({}, s, {rec:{type: type.includes("webm") ? "webm" : "m4a", at: Date.now(), sec: Math.round((Date.now()-start)/1000)}, date: s.date || today()}); });
+      flash[key] = {text:"녹음했어요! 아래에서 들어 보세요. 🎉"};
+    } catch(e){
+      flash[key] = {text:"녹음을 저장하지 못했어요. 다시 녹음해 주세요.", err:true};
+    }
+    render();
+  };
+  recorder.start(1000);
+  rec = {recorder, iv: setInterval(tick, 500)};
+  tick(); btn.classList.add("on");
+  status.className="status"; status.textContent = n+"번째 읽기를 녹음하고 있어요. 다 읽으면 ‘멈추기’를 눌러요.";
+}
+
+/* ---------- 퀴즈 ---------- */
+function viewQuiz(kid, sid, bid){
+  const k = kidOf(kid), s = seriesOf(sid);
+  const wrap = el("div",null, topBar(kid+"-"+sid+"-"+bid, k.name+" · 퀴즈"));
+  const b = s && s.books.find(x => x.id === bid);
+  const qs = quizOf(bid);
+  if (!b || !qs.length) { wrap.append(libNote() || el("div",{class:"note"},"이 책은 아직 퀴즈가 없어요.")); return wrap; }
+  if (!quizState || quizState.key !== kid+"|"+bid || quizState.n !== qs.length) {
+    quizState = {key:kid+"|"+bid, n:qs.length, i:0, picked:null, score:0, done:false, saved:false, answered:false, correct:false, build:[], order: qs.map(tilesFor)};
+  }
+  const st = quizState;
+  wrap.append(el("h2",{class:"qtitle"}, "🧩 "+b.t));
+  if (st.done) {
+    if (!st.saved) {
+      st.saved = true;
+      writeProgress(kid, bid, body => { const att = (body.quiz && Array.isArray(body.quiz.attempts)) ? body.quiz.attempts.slice() : []; att.push({date: today(), score: st.score, total: qs.length, at: Date.now()}); body.quiz = {attempts: att.slice(-20)}; });
+    }
+    const ratio = st.score / qs.length;
+    const stars = ratio === 1 ? 3 : ratio >= 0.6 ? 2 : ratio > 0 ? 1 : 0;
+    wrap.append(el("div",{class:"qbox"},
+      el("p",{class:"stars","aria-label":"별 "+stars+"개"}, "⭐".repeat(stars) + "☆".repeat(3-stars)),
+      el("p",{class:"score"}, qs.length+"문제 중 "+st.score+"문제 맞았어요!"),
+      el("p",{class:"qko", style:"text-align:center"}, stars === 3 ? "완벽해요! I can do it! 🎉" : "잘했어요! 한 번 더 해 볼까요?")));
+    wrap.append(el("button",{class:"next", onclick:()=>{ quizState = null; render(); window.scrollTo(0,0); }},"🔁 다시 풀기"));
+    wrap.append(el("button",{class:"next alt", onclick:()=>go(kid+"-"+sid+"-"+bid)},"책으로 돌아가기"));
+    return wrap;
+  }
+  const q = qs[st.i];
+  const tiles = st.order[st.i];
+  wrap.append(el("p",{class:"qcount"}, "문제 "+(st.i+1)+" / "+qs.length));
+  const box = el("div",{class:"qbox"});
+  if (q.t === "spell") box.append(el("p",{class:"qtype"},"✏️ 철자 맞추기"));
+  if (q.t === "order") box.append(el("p",{class:"qtype"},"🧩 문장 순서 맞추기"));
+  if (q.pic) box.append(el("div",{class:"qpic","aria-hidden":"true"}, q.pic));
+  if (q.t !== "order" && q.q) box.append(el("p",{class:"qq", lang:"en"}, q.q));
+  if (q.ko) box.append(el("p",{class:"qko"}, q.ko));
+  const speakText = q.t === "spell" ? q.w : q.t === "order" ? q.s.join(" ") : q.q;
+  if (canSpeak) box.append(el("button",{class:"say", onclick:()=>say(speakText)}, q.t === "spell" ? "🔊 단어 듣기" : q.t === "order" ? "🔊 문장 듣기" : "🔊 듣기"));
+  wrap.append(box);
+  let answerText = "";
+  if (q.t === "spell" || q.t === "order") {
+    const parts = q.t === "spell" ? q.w.split("") : q.s;
+    const joiner = q.t === "spell" ? "" : " ";
+    const target = parts.join(joiner);
+    answerText = target;
+    const built = st.build.map(i => parts[i]).join(joiner);
+    const line = el("div",{class:"build"+(st.answered ? (st.correct ? " right" : " wrong") : ""), "aria-live":"polite"});
+    if (!st.build.length) line.append(el("span",{class:"ph"}, q.t === "spell" ? "아래 글자를 눌러 단어를 만들어요" : "아래 단어를 눌러 문장을 만들어요"));
+    st.build.forEach((ti, pos) => line.append(el("button",{class:"tile on", lang:"en", disabled: st.answered, onclick:()=>{ st.build.splice(pos,1); render(); }}, parts[ti])));
+    wrap.append(line);
+    const pool = el("div",{class:"pool"});
+    tiles.forEach(ti => { if (st.build.includes(ti)) return; pool.append(el("button",{class:"tile", lang:"en", disabled: st.answered, onclick:()=>{ st.build.push(ti); render(); }}, parts[ti])); });
+    if (pool.childNodes.length) wrap.append(pool);
+    if (!st.answered) {
+      wrap.append(el("div",{class:"row2"},
+        el("button",{class:"next alt", disabled: !st.build.length, onclick:()=>{ st.build = []; render(); }},"다시 하기"),
+        el("button",{class:"next", disabled: st.build.length !== parts.length, onclick:()=>{ st.answered = true; st.correct = built === target; if (st.correct) st.score++; render(); }},"확인")));
+    }
+  } else {
+    answerText = q.o[q.a];
+    const opts = el("div",{class:"opts"});
+    tiles.forEach(oi => {
+      let cls = "opt";
+      if (st.answered) { if (oi === q.a) cls += " right"; else if (oi === st.picked) cls += " wrong"; }
+      opts.append(el("button",{class:cls, lang:"en", disabled: st.answered, onclick:()=>{
+        if (st.answered) return;
+        st.picked = oi; st.answered = true; st.correct = oi === q.a; if (st.correct) st.score++; render();
+      }}, (st.answered && oi === q.a ? "✅ " : st.answered && st.picked === oi ? "❌ " : "") + q.o[oi]));
+    });
+    wrap.append(opts);
+  }
+  if (st.answered) {
+    wrap.append(el("p",{class:"fb"}, st.correct ? "🎉 맞았어요!" : "아쉬워요! 정답은 ‘"+answerText+"’이에요."));
+    const lastQ = st.i === qs.length - 1;
+    wrap.append(el("button",{class:"next", onclick:()=>{ if (lastQ) st.done = true; else { st.i++; st.picked = null; st.answered = false; st.correct = false; st.build = []; } render(); window.scrollTo(0,0); }}, lastQ ? "결과 보기" : "다음 문제"));
+  }
+  return wrap;
+}
+
+/* ---------- 부모 페이지 ---------- */
+function viewParentHub(){
+  const wrap = el("div",null, topBar("", "I can do it!"), el("h2",{class:"ptitle"},"부모 관리 페이지"));
+  wrap.append(el("div",{class:"series", style:"margin-top:14px"},
+    el("button",{class:"sbtn", onclick:()=>go("parentbooks")},
+      el("span",{class:"pic","aria-hidden":"true"},"📚"),
+      el("span",null, el("span",{class:"name"},"책·링크 관리"), el("span",{class:"cnt"},"구글 시트"))),
+    KIDS.map(k => el("button",{class:"sbtn", onclick:()=>go("parent-"+k.id)},
+      el("span",{class:"kidpic "+k.id,"aria-hidden":"true"}, k.name),
+      el("span",null, el("span",{class:"name"}, k.name+"의 녹음"), el("span",{class:"cnt"}, "녹음 "+countRecs(k.id)+"개"))))));
+  return wrap;
+}
+
+function viewParentBooks(){
+  const wrap = el("div",null, topBar("parent", "부모 관리 페이지"), el("h2",{class:"ptitle"},"📚 책·링크 관리"));
+  const box = el("div",{class:"panel"});
+  box.append(el("p",{class:"status", style:"margin-top:0"},"책 목록, 영상 링크, 퀴즈, 시리즈 이름은 구글 시트에서 고쳐요. 고친 뒤 아래 ‘새로 불러오기’를 누르거나 앱을 다시 열면 반영돼요."));
+  box.append(el("a",{class:"next", href:SHEET_EDIT, target:"_blank", rel:"noopener", style:"text-decoration:none"},"📝 구글 시트 열기"));
+  box.append(el("button",{class:"next alt", disabled:loading, onclick:()=>loadSheet()}, loading ? "불러오는 중…" : "🔄 새로 불러오기"));
+  const when = libTime ? new Date(libTime).toLocaleString("ko-KR",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"}) : "";
+  const src = libSource === "sheet" ? "구글 시트에서 "+when+"에 불러왔어요." : libSource === "cache" ? "지난번("+when+")에 불러온 내용을 보여 주고 있어요." : "기본 목록을 보여 주고 있어요.";
+  box.append(el("p",{class:"status"}, src));
+  if (libErr) box.append(el("p",{class:"status err"}, "시트를 읽지 못했어요: "+libErr+". 시트 공유가 ‘링크가 있는 모든 사용자’인지, 탭 이름(시리즈·책·퀴즈)이 그대로인지 확인해 주세요."));
+  wrap.append(box);
+  if (library) {
+    wrap.append(el("h3",{class:"sec"},"지금 앱에 있는 책"));
+    library.series.forEach(s => {
+      const nq = s.books.filter(b => quizOf(b.id).length).length;
+      const nv = s.books.filter(b => safeUrl(b.url)).length;
+      wrap.append(el("div",{class:"srow"}, el("div",{class:"h"}, el("b",null, s.icon+" "+s.title), s.books.length+"권 · 영상 "+nv+" · 퀴즈 "+nq)));
+    });
+  }
+  wrap.append(el("h3",{class:"sec"},"기록 보관 안내"));
+  wrap.append(el("p",{class:"status"},"날짜, 점수, 녹음은 이 기기에만 저장돼요. Safari의 ‘방문 기록 및 웹사이트 데이터 지우기’를 하면 함께 지워지니, 남기고 싶은 녹음은 아이별 녹음 페이지에서 ‘저장·공유’로 구글 드라이브나 파일 앱에 저장해 주세요."));
+  return wrap;
+}
+
+async function shareClip(key, fname, btn){
+  try {
+    const blob = await idbGet(key);
+    if (!blob) throw new Error("none");
+    const file = new File([blob], fname, {type: blob.type || "audio/mp4"});
+    if (navigator.canShare && navigator.canShare({files:[file]})) {
+      await navigator.share({files:[file], title:fname});
+      return;
+    }
+    const u = URL.createObjectURL(blob);
+    const a = el("a",{href:u, download:fname}); document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(u), 30000);
+  } catch(e){
+    if (e && e.name === "AbortError") return;
+    btn.textContent = "저장하지 못했어요";
+  }
+}
+
+function viewParentKid(kid){
+  parentKid = kid;
+  const wrap = el("div",null, topBar("parent", "부모 관리 페이지"), el("h2",{class:"ptitle"}, "🎧 "+kidOf(kid).name+"의 녹음 듣기"));
+  wrap.append(el("div",{class:"tabs"}, KIDS.map(k => el("button",{class:"tab"+(k.id===kid?" on":""), "aria-pressed":String(k.id===kid), onclick:()=>go("parent-"+k.id)}, k.name))));
+  const note = libNote(); if (note) { wrap.append(note); return wrap; }
+  library.series.forEach(s => {
+    const books = s.books.filter(b => countDone(kid, b.id) > 0 || attemptsOf(kid, b.id).length > 0);
+    const det = el("details",null, el("summary",null, s.icon+" ", el("span",{class:"en"},s.title), el("span",{class:"pr"}, books.length ? books.length+"권 진행 중" : "기록 없음")));
+    const body = el("div",{class:"dbody"});
+    if (!books.length) body.append(el("p",{class:"status"},"아직 읽은 기록이 없어요."));
+    books.forEach(b => {
+      const ss = sessionsOf(kid, b.id);
+      const qa = attemptsOf(kid, b.id);
+      const best = qa.reduce((m,x) => Math.max(m, x.total ? x.score/x.total : 0), 0);
+      const bd = el("details",null, el("summary",null, el("span",{class:"en"},b.t), el("span",{class:"pr"}, countDone(kid,b.id)+"/"+SESSIONS + (qa.length ? " · 퀴즈 "+qa.length+"번" : ""))));
+      const inner = el("div",{class:"dbody"});
+      for (let n=1;n<=SESSIONS;n++){
+        const x = ss[n]; if (!x || (!x.date && !x.rec)) continue;
+        const row = el("div",{class:"srow"}, el("div",{class:"h"}, el("b",null,n+"회"), x.date || "날짜 없음", x.rec && x.rec.sec ? Math.floor(x.rec.sec/60)+"분 "+(x.rec.sec%60)+"초" : ""));
+        if (x.rec) {
+          const rkey = kid+"|"+b.id+"|"+n;
+          row.append(audioFor(rkey));
+          const fname = kidOf(kid).name+"_"+fileSafe(b.t)+"_"+n+"회_"+(x.date||today())+"."+(x.rec.type === "webm" ? "webm" : "m4a");
+          row.append(el("div",{class:"h"},
+            el("button",{class:"mini", onclick:(ev)=>shareClip(rkey, fname, ev.currentTarget)},"💾 저장·공유"),
+            el("button",{class:"mini", onclick: async ()=>{ if (!confirm(n+"회 녹음을 지울까요?")) return; try { await idbDel(rkey); } catch(e){} writeProgress(kid, b.id, body => { if (body.sessions[n]) delete body.sessions[n].rec; }); render(); }},"🗑 지우기")));
+        }
+        inner.append(row);
+      }
+      if (qa.length) {
+        const ql = el("div",{class:"srow"}, el("div",{class:"h"}, el("b",null,"🧩 퀴즈 기록"), "최고 "+Math.round(best*100)+"점"));
+        qa.slice(-5).reverse().forEach(x => ql.append(el("div",{class:"h"}, x.date || "", x.score+"/"+x.total)));
+        inner.append(ql);
+      }
+      bd.append(inner); body.append(bd);
+    });
+    det.append(body); wrap.append(det);
+  });
+  return wrap;
+}
+
+/* ---------- 라우터 ---------- */
+function render(){
+  urls.forEach(u => URL.revokeObjectURL(u)); urls = [];
+  const h = decodeURIComponent((location.hash||"").slice(1));
+  const parts = h ? h.split("-") : [];
+  let v;
+  if (parts[0] === "parent") v = parts[1] && kidOf(parts[1]) ? viewParentKid(parts[1]) : viewParentHub();
+  else if (parts[0] === "parentbooks") v = viewParentBooks();
+  else if (parts[0] && kidOf(parts[0])) {
+    if (parts.length === 1) v = viewKid(parts[0]);
+    else if (parts.length === 2) v = viewSeries(parts[0], parts[1]);
+    else if (parts[3] === "quiz") v = viewQuiz(parts[0], parts[1], parts[2]);
+    else v = viewBook(parts[0], parts[1], parts[2]);
+  } else v = viewHome();
+  const open = [...app.querySelectorAll("details[open] > summary")].map(s => s.textContent);
+  app.replaceChildren(v);
+  app.querySelectorAll("details > summary").forEach(s => { if (open.includes(s.textContent)) s.parentElement.open = true; });
+}
+function safeRender(){
+  if (rec) return;
+  const ae = document.activeElement;
+  if (ae && ae.tagName === "INPUT") return;
+  if (/-quiz$/.test(location.hash) && quizState && !quizState.done) return;
+  render();
+}
+window.addEventListener("hashchange", () => { if (rec) rec.recorder.stop(); window.scrollTo(0,0); render(); });
+render();
+loadSheet();
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible" && Date.now() - libTime > 10*60*1000) loadSheet();
+});
+
+</script>
+</body>
+</html>
